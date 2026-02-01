@@ -21,13 +21,11 @@ async function main() {
   const trainerEmail = process.env.SEED_TRAINER_EMAIL;
   if (!trainerEmail) throw new Error("SEED_TRAINER_EMAIL missing in .env");
 
-  // 1) Find trainer
   const trainer = await User.findOne({ email: trainerEmail, role: "trainer" });
   if (!trainer) throw new Error("Trainer not found. Check SEED_TRAINER_EMAIL and role.");
 
   console.log("✅ Trainer:", trainer.email);
 
-  // 2) Pick one course (first course of that trainer)
   
   let course = await Course.findOne({ trainerId: trainer._id }).sort({ createdAt: -1 });
 
